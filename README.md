@@ -38,3 +38,8 @@ src/
   Components/            componentes reutilizáveis
   lib/registry.jsx       styled-components com renderização no servidor
 ```
+
+## Regras para quem for mexer (pessoas ou IA)
+
+Leia o [AGENTS.md](AGENTS.md) antes de alterar qualquer coisa: SEO, i18n,
+acessibilidade, LGPD, responsividade e o padrão de um commit por modificação.
