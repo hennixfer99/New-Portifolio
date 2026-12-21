@@ -109,6 +109,13 @@ img {
     animation: fade-in 0.8s ease-out both;
 }
 
+/* Imagens com versão clara e escura: só a do tema atual aparece
+   (a outra fica com display: none e, por ser lazy, nem é baixada) */
+html[data-theme="dark"] .only-light,
+html:not([data-theme="dark"]) .only-dark {
+    display: none !important;
+}
+
 /* Texto lido por leitores de tela e pelo Google, mas invisível na tela */
 .visually-hidden {
     position: absolute;

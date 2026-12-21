@@ -38,7 +38,19 @@ function Projects() {
                                                     alt=""
                                                     fill
                                                     sizes="(max-width: 480px) 90vw, 260px"
+                                                    className={
+                                                        project.imageDark ? "only-light" : undefined
+                                                    }
                                                 />
+                                                {project.imageDark && (
+                                                    <Image
+                                                        src={project.imageDark}
+                                                        alt=""
+                                                        fill
+                                                        sizes="(max-width: 480px) 90vw, 260px"
+                                                        className="only-dark"
+                                                    />
+                                                )}
                                             </span>
                                         </span>
                                         <span className="name">

@@ -6,17 +6,19 @@ import recikle from "../imgs/recikle.png";
 import komercio from "../imgs/komercio.png";
 import routerBrasil from "../imgs/routerBrasil.png";
 import neverline from "../imgs/neverline.png";
-// TODO: trocar pela captura real do Finanberty (mesmo nome de arquivo)
-import finanberty from "../imgs/finanberty.png";
+import finanbertyLight from "../imgs/finanberty-light.jpg";
+import finanbertyDark from "../imgs/finanberty-dark.jpg";
 
 // category: "fullstack", "front" ou "back" (define em qual grupo o projeto aparece)
+// imageDark: opcional, capa usada no tema escuro (image fica para o claro)
 // description: texto ou lista de parágrafos
 // repo / deploy: deixe null quando não houver repositório público ou versão online
 const projects = [
     {
         id: "finanberty",
         category: "fullstack",
-        image: finanberty,
+        image: finanbertyLight,
+        imageDark: finanbertyDark,
         repo: null, // repositório privado
         deploy: "https://finanberty.com.br",
         tech: [

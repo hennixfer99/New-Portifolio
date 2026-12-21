@@ -62,7 +62,20 @@ function ProjectModal({ project, onClose }) {
                     </button>
                 </header>
 
-                <Image src={project.image} alt={title} sizes="(max-width: 620px) 90vw, 540px" />
+                <Image
+                    src={project.image}
+                    alt={title}
+                    sizes="(max-width: 620px) 90vw, 540px"
+                    className={project.imageDark ? "only-light" : undefined}
+                />
+                {project.imageDark && (
+                    <Image
+                        src={project.imageDark}
+                        alt={title}
+                        sizes="(max-width: 620px) 90vw, 540px"
+                        className="only-dark"
+                    />
+                )}
 
                 {[].concat(project.description[lang]).map((paragraph) => (
                     <p key={paragraph.slice(0, 40)}>{paragraph}</p>
