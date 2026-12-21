@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Particles from "react-particles";
 import { loadFull } from "tsparticles";

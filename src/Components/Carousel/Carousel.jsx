@@ -1,4 +1,7 @@
+"use client";
+
 import useEmblaCarousel from "embla-carousel-react";
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import Container from "./Styled";
 
@@ -43,7 +46,12 @@ function Carousel({ items, labels }) {
                     <div className="embla__container">
                         {items.map((item) => (
                             <figure className="embla__slide" key={item.key}>
-                                <img src={item.img} alt={item.title} />
+                                <Image
+                                    src={item.img}
+                                    alt={item.title}
+                                    sizes="(max-width: 860px) 90vw, 820px"
+                                    draggable={false}
+                                />
                                 <figcaption>
                                     <h2>{item.title}</h2>
                                     <p>{item.description}</p>

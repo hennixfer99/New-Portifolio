@@ -1,5 +1,7 @@
+"use client";
+
 import { useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import Link from "next/link";
 import Container from "./Styled";
 import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 import SocialLinks from "../SocialLinks/SocialLinks";
@@ -56,14 +58,16 @@ function Menu({ open, onClose, links }) {
                 <nav>
                     <ul>
                         {links.map((link) => (
-                            <li key={link.to}>
-                                <NavLink
-                                    to={link.to}
+                            <li key={link.href}>
+                                <Link
+                                    href={link.href}
                                     onClick={onClose}
                                     tabIndex={open ? 0 : -1}
+                                    className={link.active ? "active" : undefined}
+                                    aria-current={link.active ? "page" : undefined}
                                 >
                                     {link.label}
-                                </NavLink>
+                                </Link>
                             </li>
                         ))}
                     </ul>

@@ -1,6 +1,11 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styled from "styled-components";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { LANGUAGE_NAMES, SUPPORTED_LANGUAGES } from "../../i18n/translations";
+import { parsePath, pathFor } from "../../i18n/routes";
 
 const Group = styled.div`
     display: inline-flex;
@@ -11,50 +16,62 @@ const Group = styled.div`
     border: 1px solid var(--border-soft);
     border-radius: 999px;
 
-    button {
+    a {
         min-width: 38px;
         padding: 6px 9px;
-        border: none;
         border-radius: 999px;
-        background: transparent;
         color: var(--text-muted);
-        font: inherit;
         font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.04em;
-        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
         transition:
             background-color 0.2s ease,
             color 0.2s ease;
     }
 
-    button:hover {
+    a:hover {
         color: var(--black);
     }
 
-    button[aria-pressed="true"] {
+    a[aria-current="true"] {
         background-color: var(--black);
         color: var(--header-color);
     }
+
+    a:focus-visible {
+        outline: 2px solid #8f84c8;
+        outline-offset: 2px;
+    }
 `;
 
+// Links de verdade (<a href hreflang>) em vez de botões: o Google segue
+// esses links e descobre as versões em outros idiomas de cada página.
 function LanguageSwitcher() {
-    const { lang, setLang, t } = useLanguage();
+    const { lang, t } = useLanguage();
+    const { section } = parsePath(usePathname());
+
+    function remember(code) {
+        // Lembra a escolha para quem voltar pelo endereço raiz "/"
+        document.cookie = `NEXT_LOCALE=${code}; path=/; max-age=31536000; samesite=lax`;
+    }
 
     return (
         <Group role="group" aria-label={t.nav.language}>
             {SUPPORTED_LANGUAGES.map((code) => (
-                <button
+                <Link
                     key={code}
-                    type="button"
+                    href={pathFor(code, section || "about")}
+                    hrefLang={code}
                     lang={code}
                     title={LANGUAGE_NAMES[code]}
                     aria-label={LANGUAGE_NAMES[code]}
-                    aria-pressed={lang === code}
-                    onClick={() => setLang(code)}
+                    aria-current={lang === code}
+                    onClick={() => remember(code)}
                 >
                     {code.toUpperCase()}
-                </button>
+                </Link>
             ))}
         </Group>
     );

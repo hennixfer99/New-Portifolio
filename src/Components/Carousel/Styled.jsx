@@ -31,6 +31,8 @@ const Container = styled.div`
 
     .embla__slide img {
         display: block;
+        width: auto;
+        height: auto;
         max-width: 100%;
         max-height: min(55vh, 480px);
         object-fit: contain;

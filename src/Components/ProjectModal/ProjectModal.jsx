@@ -1,5 +1,8 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import { Overlay, Dialog } from "./Styled";
 import { useLanguage } from "../../i18n/LanguageContext";
 
@@ -59,7 +62,7 @@ function ProjectModal({ project, onClose }) {
                     </button>
                 </header>
 
-                <img src={project.image} alt={title} />
+                <Image src={project.image} alt={title} sizes="(max-width: 620px) 90vw, 540px" />
 
                 <p>{project.description[lang]}</p>
 

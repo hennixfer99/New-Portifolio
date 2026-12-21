@@ -46,6 +46,11 @@
 }
 
 body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     background-color: var(--page-background);
     color: var(--black);
     transition:
@@ -71,6 +76,19 @@ img {
 
 .content {
     overflow-x: hidden;
+}
+
+/* Texto lido por leitores de tela e pelo Google, mas invisível na tela */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 * {

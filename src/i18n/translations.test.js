@@ -1,6 +1,7 @@
-import translations, { SUPPORTED_LANGUAGES } from "./i18n/translations";
-import projects from "./data/projects";
-import certificates from "./data/certificates";
+import translations, { SUPPORTED_LANGUAGES } from "./translations";
+import { SECTIONS, SLUGS, pathFor, parsePath } from "./routes";
+import projects from "../data/projects";
+import certificates from "../data/certificates";
 
 // Garante que nenhum idioma ficou com texto faltando
 function shape(value) {
@@ -31,6 +32,15 @@ test("projetos e certificados têm texto em todos os idiomas", () => {
     certificates.forEach((certificate) => {
         SUPPORTED_LANGUAGES.forEach((lang) => {
             expect(certificate.description[lang]).toBeTruthy();
+        });
+    });
+});
+
+test("toda página tem slug em todos os idiomas e a rota ida e volta bate", () => {
+    SUPPORTED_LANGUAGES.forEach((lang) => {
+        SECTIONS.forEach((section) => {
+            expect(typeof SLUGS[lang][section]).toBe("string");
+            expect(parsePath(pathFor(lang, section))).toEqual({ lang, section });
         });
     });
 });

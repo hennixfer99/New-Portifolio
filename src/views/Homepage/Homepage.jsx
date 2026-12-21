@@ -1,3 +1,6 @@
+"use client";
+
+import Image from "next/image";
 import Container from "./Styled";
 import photo from "../../imgs/henrique.jpg";
 import technologies from "../../data/technologies";
@@ -10,12 +13,13 @@ function Homepage() {
         <Container>
             <div className="intro">
                 <div className="profile">
-                    <img
+                    <Image
                         className="photo"
                         src={photo}
                         alt={t.about.photoAlt}
-                        width="560"
-                        height="700"
+                        sizes="(max-width: 480px) 180px, (max-width: 860px) 220px, 280px"
+                        placeholder="blur"
+                        priority
                     />
                     <h1>Henrique Ferreira Mendes</h1>
                     <p className="role">{t.about.role}</p>
@@ -39,7 +43,7 @@ function Homepage() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                <img src={tech.img} alt="" loading="lazy" />
+                                <Image src={tech.img} alt="" width={44} height={44} />
                                 <span>{tech.name}</span>
                             </a>
                         </li>

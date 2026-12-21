@@ -1,33 +1,40 @@
-# Rodando o projeto
+# Portfólio · Henrique Ferreira Mendes
 
-## Primeiro instale o node.js
- 
-- Caso esteja no Windows
- 
-É interessante que faça o download do executável.
+Portfólio pessoal em **Next.js (App Router)**, com versões em português, inglês e espanhol.
 
-- Caso esteja no Linux 
+| Idioma | Sobre | Projetos | Certificados |
+| --- | --- | --- | --- |
+| Português | `/pt` | `/pt/projetos` | `/pt/certificados` |
+| English | `/en` | `/en/projects` | `/en/certificates` |
+| Español | `/es` | `/es/proyectos` | `/es/certificados` |
 
-Apenas siga o passo a passo que está no site.
+Quem acessa `/` é redirecionado para o idioma do navegador. Os endereços antigos
+(`/sobre`, `/projetos`, `/qualificacoes`) redirecionam de forma permanente para os novos.
 
-[Site do node](https://nodejs.org/pt/download)
+## Rodando o projeto
 
----
+Requer **Node.js 20.9 ou superior** ([download](https://nodejs.org/pt/download)).
 
-### OBS:
+```bash
+npm install
+npm run dev      # ambiente de desenvolvimento em http://localhost:3000
+npm run build    # build de produção
+npm start        # sobe o build de produção
+npm test         # testes (traduções e rotas)
 ```
-As vezes o bash não ta de bom humor, recomendo abrir ele como administrador, lembre-se de trocar as permissões do windows também porque ele não deixa executar nenhum script por padrão
-```
 
-## Após instalar o node
+> No Windows, se o PowerShell bloquear scripts, rode
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` uma vez.
 
-Executar o comando 
-```
-Npm install
-```
-Na pasta da aplicação, após executado o download só rodar o comando
+## Estrutura
 
 ```
-npm run start
+src/
+  app/[lang]/            rotas (layout, página inicial e [section] para as demais)
+  proxy.js               redireciona "/" para o idioma do visitante
+  i18n/                  textos (translations.js) e mapa de URLs (routes.js)
+  data/                  projetos, certificados e tecnologias
+  views/                 conteúdo de cada página
+  Components/            componentes reutilizáveis
+  lib/registry.jsx       styled-components com renderização no servidor
 ```
-para iniciar a aplicação

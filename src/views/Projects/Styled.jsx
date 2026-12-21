@@ -62,10 +62,14 @@ const Container = styled(PageCard)`
         border-bottom: 1px solid var(--border-soft);
     }
 
-    .thumb img {
+    .thumb-inner {
+        position: relative;
         display: block;
         width: 100%;
         height: 100%;
+    }
+
+    .thumb img {
         object-fit: contain;
         border-radius: 6px;
     }

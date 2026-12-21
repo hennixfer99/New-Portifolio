@@ -1,4 +1,7 @@
+"use client";
+
 import { useCallback, useState } from "react";
+import Image from "next/image";
 import Container from "./Styled";
 import ProjectModal from "../../Components/ProjectModal/ProjectModal";
 import projects from "../../data/projects";
@@ -13,6 +16,7 @@ function Projects() {
 
     return (
         <Container>
+            <h1 className="visually-hidden">{t.nav.projects}</h1>
             {groups.map((group) => (
                 <section key={group} className="group">
                     <h2>{t.projects[group]}</h2>
@@ -28,11 +32,14 @@ function Projects() {
                                         aria-label={`${project.title[lang]}: ${t.projects.open}`}
                                     >
                                         <span className="thumb">
-                                            <img
-                                                src={project.image}
-                                                alt=""
-                                                loading="lazy"
-                                            />
+                                            <span className="thumb-inner">
+                                                <Image
+                                                    src={project.image}
+                                                    alt=""
+                                                    fill
+                                                    sizes="(max-width: 480px) 90vw, 260px"
+                                                />
+                                            </span>
                                         </span>
                                         <span className="name">
                                             {project.title[lang]}
