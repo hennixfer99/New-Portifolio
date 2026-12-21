@@ -10,20 +10,46 @@ import neverline from "../imgs/neverline.png";
 import finanberty from "../imgs/finanberty.png";
 
 // category: "fullstack", "front" ou "back" (define em qual grupo o projeto aparece)
+// description: texto ou lista de parágrafos
 // repo / deploy: deixe null quando não houver repositório público ou versão online
 const projects = [
     {
         id: "finanberty",
         category: "fullstack",
         image: finanberty,
-        repo: null,
+        repo: null, // repositório privado
         deploy: "https://finanberty.com.br",
-        tech: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "Tailwind CSS"],
+        tech: [
+            "Next.js",
+            "TypeScript",
+            "NestJS",
+            "PostgreSQL",
+            "TypeORM",
+            "JWT",
+            "Docker",
+            "Tailwind CSS",
+        ],
         title: { pt: "Finanberty", en: "Finanberty", es: "Finanberty" },
+        // descrição longa: um parágrafo por item
         description: {
-            pt: "Meu Trabalho de Conclusão de Curso, que virou produto em produção com mais de 15 usuários controlando suas finanças. Plataforma de controle financeiro pessoal que reúne entradas, contas com virada automática do mês, cartões com faturas e parcelas, leitor de fatura em PDF, investimentos (B3, exterior, cripto e renda fixa com IOF e IR calculados), caixinhas com metas, estudo de mercado e simuladores de financiamento e consórcio. Permite uso compartilhado em família com permissões de ver ou editar e está disponível em português, inglês e espanhol. Idealizei e desenvolvi o projeto de ponta a ponta, do front-end em Next.js ao back-end em NestJS com PostgreSQL.",
-            en: "My final degree project, which became a live product with more than 15 users managing their finances. A personal finance platform that brings together income, bills with automatic month rollover, credit cards with statements and installments, a PDF statement reader, investments (Brazilian stocks, international assets, crypto and fixed income with taxes calculated), savings goals, market research and loan and consortium simulators. It supports shared family use with view or edit permissions and is available in Portuguese, English and Spanish. I designed and built it end to end, from the Next.js front end to the NestJS and PostgreSQL back end.",
-            es: "Mi Trabajo de Fin de Grado, que se convirtió en un producto en producción con más de 15 usuarios controlando sus finanzas. Plataforma de control financiero personal que reúne ingresos, cuentas con cambio automático de mes, tarjetas con resúmenes y cuotas, lector de resúmenes en PDF, inversiones (bolsa de Brasil, exterior, cripto y renta fija con impuestos calculados), metas de ahorro, estudio de mercado y simuladores de financiamiento y consorcio. Permite el uso compartido en familia con permisos de ver o editar y está disponible en portugués, inglés y español. Ideé y desarrollé el proyecto de punta a punta, desde el front-end en Next.js hasta el back-end en NestJS con PostgreSQL.",
+            pt: [
+                "Meu Trabalho de Conclusão de Curso em Tecnologia em Sistemas para Internet na Fatec Rubens Lara (2026), que virou produto em produção com mais de 20 usuários cadastrados. É uma plataforma de controle financeiro pessoal com entradas e contas que viram o mês sozinhas, cartões com faturas e parcelas, investimentos da B3, do exterior, cripto e renda fixa, caixinhas com metas, estudo de mercado e uso compartilhado em família.",
+                "Desenvolvi tudo sozinho, do banco de dados ao deploy. O front-end é em Next.js com TypeScript, responsivo, com tema claro e escuro e três idiomas. O back-end é uma API REST em NestJS com TypeORM e PostgreSQL, com login por JWT, confirmação de conta e redefinição de senha por e-mail, dados sensíveis criptografados em repouso com AES-256-GCM e medidas alinhadas à LGPD.",
+                "Integrei cotações e proventos pela brapi e o histórico do dólar pelo Banco Central, com rotinas agendadas que atualizam as cotações duas vezes por dia. Também fiz a importação de faturas de cartão em PDF e CSV, um assistente com IA restrito a perguntas sobre finanças e o empacotamento em Docker, com métricas no Google Analytics e SEO acompanhado no Search Console.",
+                "O maior desafio foi calcular os dividendos corretamente, inclusive de ativos já vendidos. A venda total apagava a posição e o usuário perdia o histórico de proventos. Passei a encerrar a posição em vez de excluí-la e a calcular o direito a cada provento pela data-com, buscando o histórico na API quando a fonte principal falha.",
+            ],
+            en: [
+                "My final project for the Internet Systems Technology degree at Fatec Rubens Lara (2026), which became a live product with more than 20 registered users. It is a personal finance platform with income and bills that roll over to the next month automatically, credit cards with statements and installments, investments in Brazilian stocks, international assets, crypto and fixed income, savings goals, market research and shared family use.",
+                "I built it entirely on my own, from the database to deployment. The front end uses Next.js with TypeScript, is responsive and has light and dark themes in three languages. The back end is a REST API in NestJS with TypeORM and PostgreSQL, with JWT login, account confirmation and password reset by email, sensitive data encrypted at rest with AES-256-GCM and measures aligned with Brazil's LGPD data protection law.",
+                "I integrated stock quotes and dividend data from brapi and the US dollar history from Brazil's Central Bank, with scheduled jobs that refresh quotes twice a day. I also built credit card statement import from PDF and CSV files, an AI assistant limited to finance questions, and Docker packaging, with Google Analytics metrics and SEO tracked in Search Console.",
+                "The biggest challenge was calculating dividends correctly, including for assets already sold. Selling a whole position used to delete it, and users lost the history of dividends they had received. I changed it to close the position instead of deleting it and to determine eligibility for each payout by the record date, fetching the history from the API when the main source fails.",
+            ],
+            es: [
+                "Mi Trabajo de Fin de Grado en Tecnología en Sistemas para Internet en la Fatec Rubens Lara (2026), que se convirtió en un producto en producción con más de 20 usuarios registrados. Es una plataforma de control financiero personal con ingresos y cuentas que pasan solos al mes siguiente, tarjetas con resúmenes y cuotas, inversiones en la bolsa de Brasil, el exterior, cripto y renta fija, metas de ahorro, estudio de mercado y uso compartido en familia.",
+                "Lo desarrollé completamente solo, desde la base de datos hasta el despliegue. El front-end está hecho en Next.js con TypeScript, es responsivo y tiene tema claro y oscuro en tres idiomas. El back-end es una API REST en NestJS con TypeORM y PostgreSQL, con inicio de sesión por JWT, confirmación de cuenta y restablecimiento de contraseña por correo, datos sensibles cifrados en reposo con AES-256-GCM y medidas alineadas con la LGPD, la ley brasileña de protección de datos.",
+                "Integré cotizaciones y dividendos a través de brapi y el historial del dólar del Banco Central de Brasil, con tareas programadas que actualizan las cotizaciones dos veces al día. También desarrollé la importación de resúmenes de tarjeta en PDF y CSV, un asistente con IA limitado a preguntas sobre finanzas y el empaquetado en Docker, con métricas en Google Analytics y SEO seguido en Search Console.",
+                "El mayor desafío fue calcular correctamente los dividendos, incluso de activos ya vendidos. La venta total borraba la posición y el usuario perdía el historial de dividendos recibidos. Pasé a cerrar la posición en lugar de eliminarla y a calcular el derecho a cada pago por la fecha de corte, buscando el historial en la API cuando la fuente principal falla.",
+            ],
         },
     },
     {

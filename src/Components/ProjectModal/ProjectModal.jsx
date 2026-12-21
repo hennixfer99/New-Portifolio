@@ -64,7 +64,9 @@ function ProjectModal({ project, onClose }) {
 
                 <Image src={project.image} alt={title} sizes="(max-width: 620px) 90vw, 540px" />
 
-                <p>{project.description[lang]}</p>
+                {[].concat(project.description[lang]).map((paragraph) => (
+                    <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+                ))}
 
                 <h3>{t.projects.tech}</h3>
                 <ul className="tags">
