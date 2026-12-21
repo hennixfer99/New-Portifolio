@@ -44,4 +44,7 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD wget -qO- http://127.0.0.1:3000/robots.txt >/dev/null || exit 1
 
-CMD ["node", "server.js"]
+# O Docker/Swarm (Easypanel, Portainer...) pode sobrescrever HOSTNAME com o
+# nome do container, e aí o Next escuta só nesse endereço: o proxy e o
+# healthcheck não alcançam. Forçamos 0.0.0.0 na hora de subir.
+CMD ["sh", "-c", "HOSTNAME=0.0.0.0 exec node server.js"]
