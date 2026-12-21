@@ -1,25 +1,36 @@
 import "./App.css";
-import Header from "./Components/Header/Header";
-import Routes from "./routes/route";
 import { useEffect, useState } from "react";
+import Header from "./Components/Header/Header";
+import Particle from "./Components/Particles/Particles";
+import Routes from "./routes/route";
+
+// Tema salvo > preferência do sistema > claro
+function getInitialTheme() {
+    try {
+        const saved = localStorage.getItem("theme");
+        if (saved === "dark" || saved === "light") return saved;
+    } catch (error) {
+        // localStorage indisponível
+    }
+
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+}
 
 function App() {
-    const [theme, setTheme] = useState(() => {
-        const savedTheme = localStorage.getItem("theme");
-
-        if (savedTheme === "dark" || savedTheme === "light") {
-            return savedTheme;
-        }
-
-        return "light";
-    });
+    const [theme, setTheme] = useState(getInitialTheme);
 
     useEffect(() => {
         const root = document.documentElement;
 
         root.classList.add("theme-transition");
         root.setAttribute("data-theme", theme);
-        localStorage.setItem("theme", theme);
+        try {
+            localStorage.setItem("theme", theme);
+        } catch (error) {
+            // sem persistência
+        }
 
         const timeoutId = window.setTimeout(() => {
             root.classList.remove("theme-transition");
@@ -29,13 +40,13 @@ function App() {
     }, [theme]);
 
     function toggleTheme() {
-        setTheme((previousTheme) =>
-            previousTheme === "light" ? "dark" : "light",
-        );
+        setTheme((previous) => (previous === "light" ? "dark" : "light"));
     }
 
     return (
         <>
+            {/* Fundo animado renderizado uma vez só (antes cada página criava o seu) */}
+            <Particle />
             <Header theme={theme} toggleTheme={toggleTheme} />
             <main className="content">
                 <Routes />

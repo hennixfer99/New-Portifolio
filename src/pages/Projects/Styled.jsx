@@ -1,53 +1,95 @@
 import styled from "styled-components";
+import PageCard from "../../Components/PageCard/PageCard";
 
-const Container = styled.div`
-    button {
-        background-color: transparent;
-        border-radius: 4px;
-        cursor: pointer;
-        margin: 10px 0;
-        padding: 15px;
-        color: var(--black);
-        border: 0.5px solid var(--border-soft);
-        background-color: transparent;
-        border-radius: 8px;
+const Container = styled(PageCard)`
+    .group + .group {
+        margin-top: clamp(28px, 5vw, 44px);
     }
 
-    .cards button:hover {
-        color: var(--hover-text);
-        border: 0.5px solid var(--hover-border);
-        background-color: var(--hover-background);
+    h2 {
+        margin: 0 0 18px;
+        font-size: 1.4rem;
     }
 
-    .cards {
-        max-width: 100%;
-        margin: 0 auto;
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .card {
         display: flex;
         flex-direction: column;
-    }
-
-    .Modal {
-        background-color: var(--modal-background);
+        align-items: stretch;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        overflow: hidden;
         border: 1px solid var(--border-soft);
-        border-radius: 8px;
-        max-width: 100%;
-        width: 80vw;
-        height: 80vh;
-        margin: 8rem auto 1rem auto;
-        -webkit-box-shadow: 0px 10px 6px 6px rgba(0, 0, 0, 0.2);
-        box-shadow: 0px 6px 10px 6px rgba(0, 0, 0, 0.63);
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-around;
+        border-radius: 14px;
+        background-color: var(--surface);
+        color: var(--black);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease,
+            border-color 0.2s ease;
     }
 
-    @media (max-width: 725px), (max-height: 400px) {
-        .Modal {
-            overflow-y: auto;
-            padding: 0 3%;
-            width: 80%;
-            height: 90vh;
-            margin: 4rem auto 1rem auto;
+    .card:hover {
+        transform: translateY(-3px);
+        border-color: var(--hover-border);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .card:focus-visible {
+        outline: 2px solid #8f84c8;
+        outline-offset: 2px;
+    }
+
+    .thumb {
+        display: block;
+        flex: 0 0 auto;
+        width: 100%;
+        height: 140px;
+        padding: 12px;
+        background-color: var(--modal-background);
+        border-bottom: 1px solid var(--border-soft);
+    }
+
+    .thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 6px;
+    }
+
+    .name {
+        padding: 14px 16px 2px;
+        font-size: 1.05rem;
+        font-weight: 600;
+    }
+
+    .stack {
+        padding: 0 16px 16px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+    }
+
+    @media (max-width: 480px) {
+        .grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .thumb {
+            height: 120px;
         }
     }
 `;

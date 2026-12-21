@@ -1,61 +1,79 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { NavLink } from "react-router-dom";
 import Container from "./Styled";
-import gh from "../../imgs/github.png";
-import lk from "../../imgs/linkedin.png";
+import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
+import SocialLinks from "../SocialLinks/SocialLinks";
+import { useLanguage } from "../../i18n/LanguageContext";
 
-function Menu({ abrir, sair }) {
+// Menu lateral do celular: abre por cima da página, fecha no X,
+// clicando fora, apertando Esc ou escolhendo uma página.
+function Menu({ open, onClose, links }) {
+    const { t } = useLanguage();
+
+    useEffect(() => {
+        if (!open) return undefined;
+
+        const onKeyDown = (event) => {
+            if (event.key === "Escape") onClose();
+        };
+        const previousOverflow = document.body.style.overflow;
+
+        document.addEventListener("keydown", onKeyDown);
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.removeEventListener("keydown", onKeyDown);
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [open, onClose]);
+
     return (
-        <Container
-            className={abrir ? "active" : null}
-            onClick={() => sair(false)}
-        >
-            <header onClick={(e) => e.stopPropagation()}>
-                <button className="buttonreturn" onClick={() => sair(false)}>
-                    X
-                </button>
-            </header>
-            <div
-                className="menu-animation"
-                onClick={(e) => e.stopPropagation()}
+        <Container className={open ? "open" : ""} aria-hidden={!open}>
+            <div className="backdrop" onClick={onClose} />
+            <aside
+                className="panel"
+                role="dialog"
+                aria-modal="true"
+                aria-label={t.nav.menu}
             >
-                <main>
-                    <Link to="/sobre" onClick={() => sair(false)}>
-                        <li>Sobre</li>
-                    </Link>
-                    <Link to="/projetos" onClick={() => sair(false)}>
-                        <li>Projetos</li>
-                    </Link>
-                    <Link to="/qualificacoes" onClick={() => sair(false)}>
-                        <li>Qualificações</li>
-                    </Link>
-                    {/* <Link to="/contato" onClick={() => sair(false)}>
-                        <li>Contato</li>
-                    </Link> */}
-                    <a
-                        href="https://github.com/hennixfer99"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => sair(false)}
-                    >
-                        <img
-                            src={gh}
-                            alt="Acessar meus repositórios no GitHub"
+                <button
+                    type="button"
+                    className="close"
+                    onClick={onClose}
+                    aria-label={t.nav.menuClose}
+                    tabIndex={open ? 0 : -1}
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M6 6l12 12M18 6L6 18"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
                         />
-                    </a>
+                    </svg>
+                </button>
 
-                    <a
-                        href="https://www.linkedin.com/in/henrique-ferreira-mendes-0012451b2/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => sair(false)}
-                    >
-                        <img
-                            src={lk}
-                            alt="Acessar meu perfil profissional no LinkedIn"
-                        />
-                    </a>
-                </main>
-            </div>
+                <nav>
+                    <ul>
+                        {links.map((link) => (
+                            <li key={link.to}>
+                                <NavLink
+                                    to={link.to}
+                                    onClick={onClose}
+                                    tabIndex={open ? 0 : -1}
+                                >
+                                    {link.label}
+                                </NavLink>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+
+                <div className="footer">
+                    <LanguageSwitcher />
+                    <SocialLinks />
+                </div>
+            </aside>
         </Container>
     );
 }

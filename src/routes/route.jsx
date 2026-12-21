@@ -1,36 +1,18 @@
-import { Switch, Route } from "react-router-dom";
+import { Redirect, Route, Switch } from "react-router-dom";
 import Homepage from "../pages/Homepage/Homepage";
 import Projects from "../pages/Projects/Projects";
 import Qualifications from "../pages/Qualifications/Qualifications";
-import { Redirect } from "react-router-dom/cjs/react-router-dom.min";
 
+// Um único Switch: a primeira rota que bater é renderizada.
+// Qualquer endereço desconhecido (inclusive "/") volta para /sobre.
 function Routes() {
     return (
-        <>
-            <Route exact path="/">
-                <Redirect to="/sobre" />
-            </Route>
-            <Switch>
-                <Route path="/sobre">
-                    <Homepage />
-                </Route>
-            </Switch>
-            <Switch>
-                <Route path="/projetos">
-                    <Projects />
-                </Route>
-            </Switch>
-            <Switch>
-                <Route path="/qualificacoes">
-                    <Qualifications />
-                </Route>
-            </Switch>
-            {/* <Switch>
-                <Route path="/contato">
-                    <Contact />
-                </Route>
-            </Switch> */}
-        </>
+        <Switch>
+            <Route path="/sobre" component={Homepage} />
+            <Route path="/projetos" component={Projects} />
+            <Route path="/qualificacoes" component={Qualifications} />
+            <Redirect to="/sobre" />
+        </Switch>
     );
 }
 

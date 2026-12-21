@@ -1,18 +1,19 @@
 :root {
-    --modal-background: rgba(222, 226, 230, 0.9);
+    --header-height: 64px;
+    --modal-background: rgba(222, 226, 230, 0.92);
     --header-color: #dee2e6;
-    --surface: #dee2e6;
-    --black: #000;
+    --surface: #e9ecef;
+    --black: #111418;
     --white: #fff;
     --text-muted: #495057;
-    --page-background: #000;
+    --page-background: #ffffff;
     --overlay: rgba(0, 0, 0, 0.4);
-    --overlay-strong: rgba(0, 0, 0, 0.7);
-    --border-strong: #000;
+    --overlay-strong: rgba(0, 0, 0, 0.6);
+    --border-strong: #111418;
     --border-soft: #a4a7aa;
     --hover-text: #fff;
     --hover-border: #494b4c;
-    --hover-background: rgba(0, 0, 0, 0.3);
+    --hover-background: rgba(0, 0, 0, 0.06);
     --avatar-background: #8b8f93;
     --scrollbar-thumb: #bdb4dc;
     --scrollbar-border: grey;
@@ -21,21 +22,27 @@
 :root[data-theme="dark"] {
     --modal-background: rgba(48, 53, 60, 0.92);
     --header-color: #2b3036;
-    --surface: #2f353c;
+    --surface: #353b43;
     --black: #e9ecef;
     --white: #fff;
     --text-muted: #c0c7ce;
-    --page-background: #1d2126;
+    --page-background: #000000;
     --overlay: rgba(0, 0, 0, 0.55);
-    --overlay-strong: rgba(0, 0, 0, 0.78);
+    --overlay-strong: rgba(0, 0, 0, 0.75);
     --border-strong: #9098a2;
-    --border-soft: #7a838d;
+    --border-soft: #5f6873;
     --hover-text: #fff;
     --hover-border: #b4bcc4;
-    --hover-background: rgba(255, 255, 255, 0.12);
+    --hover-background: rgba(255, 255, 255, 0.08);
     --avatar-background: #4e5660;
     --scrollbar-thumb: #7f8a95;
     --scrollbar-border: #3f4650;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
@@ -44,6 +51,10 @@ body {
     transition:
         background-color 0.25s ease,
         color 0.25s ease;
+}
+
+img {
+    max-width: 100%;
 }
 
 :root.theme-transition *,
@@ -59,7 +70,7 @@ body {
 }
 
 .content {
-    margin-top: 10vh;
+    overflow-x: hidden;
 }
 
 * {
@@ -75,4 +86,13 @@ body {
     background-color: var(--scrollbar-thumb);
     border-radius: 8px;
     border: 1px solid var(--scrollbar-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }

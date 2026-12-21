@@ -2,7 +2,9 @@ import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useState } from "react";
 import Container from "./Styled";
 
-const Carousel = ({ images }) => {
+// items: [{ key, img, title, description }]
+// labels: { prev, next, goTo(n) } (vêm das traduções)
+function Carousel({ items, labels }) {
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [scrollSnaps, setScrollSnaps] = useState([]);
@@ -13,7 +15,7 @@ const Carousel = ({ images }) => {
     }, [emblaApi]);
 
     useEffect(() => {
-        if (!emblaApi) return;
+        if (!emblaApi) return undefined;
         setScrollSnaps(emblaApi.scrollSnapList());
         onSelect();
         emblaApi.on("select", onSelect);
@@ -25,53 +27,56 @@ const Carousel = ({ images }) => {
         };
     }, [emblaApi, onSelect]);
 
-    const scrollPrev = () => emblaApi?.scrollPrev();
-    const scrollNext = () => emblaApi?.scrollNext();
-
     return (
         <Container>
-            <button
-                className="embla__nav embla__nav--prev"
-                onClick={scrollPrev}
-                aria-label="Slide anterior"
-                type="button"
-            >
-                <span className="embla__arrow embla__arrow--left" />
-            </button>
-            <div className="embla" ref={emblaRef}>
-                <div className="embla__container">
-                    {images.map((image, index) => (
-                        <div
-                            className="embla__slide"
-                            key={`${image.description}-${index}`}
-                        >
-                            <img src={image.img} alt={image.description} />
-                            <p>{image.description}</p>
-                        </div>
-                    ))}
+            <div className="stage">
+                <button
+                    type="button"
+                    className="nav prev"
+                    onClick={() => emblaApi?.scrollPrev()}
+                    aria-label={labels.prev}
+                >
+                    <span className="arrow left" />
+                </button>
+
+                <div className="embla" ref={emblaRef}>
+                    <div className="embla__container">
+                        {items.map((item) => (
+                            <figure className="embla__slide" key={item.key}>
+                                <img src={item.img} alt={item.title} />
+                                <figcaption>
+                                    <h2>{item.title}</h2>
+                                    <p>{item.description}</p>
+                                </figcaption>
+                            </figure>
+                        ))}
+                    </div>
                 </div>
+
+                <button
+                    type="button"
+                    className="nav next"
+                    onClick={() => emblaApi?.scrollNext()}
+                    aria-label={labels.next}
+                >
+                    <span className="arrow right" />
+                </button>
             </div>
-            <button
-                className="embla__nav embla__nav--next"
-                onClick={scrollNext}
-                aria-label="Próximo slide"
-                type="button"
-            >
-                <span className="embla__arrow embla__arrow--right" />
-            </button>
-            <div className="embla__dots">
+
+            <div className="dots">
                 {scrollSnaps.map((_, index) => (
                     <button
                         key={index}
-                        className={`embla__dot ${index === selectedIndex ? "is-selected" : ""}`}
-                        onClick={() => emblaApi?.scrollTo(index)}
                         type="button"
-                        aria-label={`Ir para o slide ${index + 1}`}
+                        className={index === selectedIndex ? "dot is-selected" : "dot"}
+                        onClick={() => emblaApi?.scrollTo(index)}
+                        aria-label={labels.goTo(index + 1)}
+                        aria-current={index === selectedIndex}
                     />
                 ))}
             </div>
         </Container>
     );
-};
+}
 
 export default Carousel;
