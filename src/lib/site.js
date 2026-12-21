@@ -1,7 +1,7 @@
 // Endereço público do site, usado em canonical, hreflang, sitemap e Open Graph.
 // Se trocar de domínio, defina NEXT_PUBLIC_SITE_URL na Vercel (sem barra no final).
 export const SITE_URL = (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-henrique-f.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://hennix.com.br"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "Henrique Ferreira Mendes";

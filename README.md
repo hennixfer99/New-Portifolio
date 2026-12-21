@@ -39,7 +39,7 @@ O container responde em `127.0.0.1:3000` (ou na `PORT` do `.env`). Coloque um
 proxy reverso com HTTPS na frente (Caddy ou Nginx + Certbot). Exemplo com Caddy:
 
 ```
-seudominio.com.br {
+hennix.com.br {
     reverse_proxy 127.0.0.1:3000
 }
 ```

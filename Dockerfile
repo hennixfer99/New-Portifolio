@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Portfólio Next.js em produção (output "standalone").
-# Build:  docker build --build-arg NEXT_PUBLIC_SITE_URL=https://seudominio.com.br -t portfolio .
+# Build:  docker build --build-arg NEXT_PUBLIC_SITE_URL=https://hennix.com.br -t portfolio .
 # Rodar:  docker run -d -p 3000:3000 --name portfolio portfolio
 # Ou simplesmente: docker compose up -d --build   (lê o .env)
 
