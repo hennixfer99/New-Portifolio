@@ -17,6 +17,7 @@ next-env.d.ts
 
 # diversos
 .DS_Store
+.env
 .env*.local
 
 npm-debug.log*

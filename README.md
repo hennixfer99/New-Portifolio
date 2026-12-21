@@ -26,6 +26,31 @@ npm test         # testes (traduções e rotas)
 > No Windows, se o PowerShell bloquear scripts, rode
 > `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` uma vez.
 
+## Deploy em VPS com Docker
+
+O site também roda na Vercel sem mudança nenhuma. Para a VPS:
+
+```bash
+cp .env.example .env        # ajuste NEXT_PUBLIC_SITE_URL com o seu domínio
+docker compose up -d --build
+```
+
+O container responde em `127.0.0.1:3000` (ou na `PORT` do `.env`). Coloque um
+proxy reverso com HTTPS na frente (Caddy ou Nginx + Certbot). Exemplo com Caddy:
+
+```
+seudominio.com.br {
+    reverse_proxy 127.0.0.1:3000
+}
+```
+
+| Variável | Obrigatória | Para que serve |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | sim | Domínio público com `https`, sem barra no final. Entra no build (canonical, hreflang, sitemap, Open Graph); mudou o domínio, rode o build de novo. |
+| `PORT` | não (3000) | Porta da VPS onde o container escuta. |
+
+Atualizar depois de um `git pull`: `docker compose up -d --build`.
+
 ## Estrutura
 
 ```

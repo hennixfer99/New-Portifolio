@@ -13,6 +13,8 @@ Antes de qualquer alteração, leia este arquivo inteiro e o `README.md`.
 - Next 16 renomeou `middleware` para `proxy` (`src/proxy.js`). Em dúvida sobre
   APIs do Next, consulte `node_modules/next/dist/docs` (versão instalada) antes
   de confiar em conhecimento prévio.
+- Deploy: Vercel ou VPS via `Dockerfile` (`output: "standalone"`). Variável
+  nova? Documente em `.env.example` e na tabela de deploy do `README.md`.
 - Idiomas: `pt` (padrão do conteúdo), `en` (x-default para estrangeiros) e `es`.
 - Textos ficam em `src/i18n/translations.js`; URLs em `src/i18n/routes.js`;
   dados em `src/data/`; páginas em `src/views/`; rotas em `src/app/[lang]/`.

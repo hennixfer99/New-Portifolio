@@ -1,0 +1,15 @@
+# Sobe o portfólio na VPS: docker compose up -d --build
+# Variáveis vêm do arquivo .env (copie de .env.example).
+services:
+  portfolio:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?defina NEXT_PUBLIC_SITE_URL no .env}
+    image: portfolio-henrique:latest
+    container_name: portfolio
+    restart: unless-stopped
+    # Só escuta no localhost da VPS: o Nginx/Caddy faz o HTTPS e repassa para cá.
+    # Para expor direto (sem proxy), troque por "${PORT:-3000}:3000".
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"

@@ -1,6 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     reactStrictMode: true,
+    // Gera .next/standalone: um servidor Node enxuto, usado pelo Dockerfile
+    // para rodar o site numa VPS. Não atrapalha o deploy na Vercel.
+    output: "standalone",
+    // A imagem de compartilhamento lê a foto do disco em tempo de execução;
+    // garante que ela vá junto no pacote standalone.
+    outputFileTracingIncludes: {
+        "/[lang]/opengraph-image": ["./src/imgs/henrique.jpg"],
+    },
     compiler: {
         styledComponents: true,
     },
