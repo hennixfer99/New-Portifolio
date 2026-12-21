@@ -16,6 +16,29 @@ const translations = {
             title: "Henrique Ferreira Mendes | Desenvolvedor Full Stack",
             description:
                 "Portfólio de Henrique Ferreira Mendes, desenvolvedor Full Stack com React, Next.js, TypeScript, Node.js e Python.",
+            ogLocale: "pt_BR",
+            pages: {
+                about: {
+                    title: "Henrique Ferreira Mendes | Desenvolvedor Full Stack",
+                    description:
+                        "Portfólio de Henrique Ferreira Mendes, desenvolvedor Full Stack com React, Next.js, TypeScript, Node.js e Python.",
+                },
+                projects: {
+                    title: "Projetos",
+                    description:
+                        "Projetos de front-end e back-end de Henrique Ferreira Mendes com React, Next.js, Node.js, Python e Django.",
+                },
+                certificates: {
+                    title: "Certificados",
+                    description:
+                        "Certificados de Henrique Ferreira Mendes: Desenvolvimento Web Full Stack (Kenzie Academy), Google AI Essentials e Cisco Network Defense.",
+                },
+            },
+        },
+        notFound: {
+            title: "Página não encontrada",
+            text: "O endereço que você tentou acessar não existe ou mudou de lugar.",
+            back: "Voltar para o início",
         },
         nav: {
             about: "Sobre",
@@ -67,6 +90,29 @@ const translations = {
             title: "Henrique Ferreira Mendes | Full Stack Developer",
             description:
                 "Portfolio of Henrique Ferreira Mendes, a Full Stack developer working with React, Next.js, TypeScript, Node.js and Python.",
+            ogLocale: "en_US",
+            pages: {
+                about: {
+                    title: "Henrique Ferreira Mendes | Full Stack Developer",
+                    description:
+                        "Portfolio of Henrique Ferreira Mendes, a Full Stack developer working with React, Next.js, TypeScript, Node.js and Python.",
+                },
+                projects: {
+                    title: "Projects",
+                    description:
+                        "Front-end and back-end projects by Henrique Ferreira Mendes built with React, Next.js, Node.js, Python and Django.",
+                },
+                certificates: {
+                    title: "Certificates",
+                    description:
+                        "Certificates earned by Henrique Ferreira Mendes: Full Stack Web Development (Kenzie Academy), Google AI Essentials and Cisco Network Defense.",
+                },
+            },
+        },
+        notFound: {
+            title: "Page not found",
+            text: "The page you tried to open doesn't exist or has moved.",
+            back: "Back to home",
         },
         nav: {
             about: "About",
@@ -118,6 +164,29 @@ const translations = {
             title: "Henrique Ferreira Mendes | Desarrollador Full Stack",
             description:
                 "Portafolio de Henrique Ferreira Mendes, desarrollador Full Stack con React, Next.js, TypeScript, Node.js y Python.",
+            ogLocale: "es_ES",
+            pages: {
+                about: {
+                    title: "Henrique Ferreira Mendes | Desarrollador Full Stack",
+                    description:
+                        "Portafolio de Henrique Ferreira Mendes, desarrollador Full Stack con React, Next.js, TypeScript, Node.js y Python.",
+                },
+                projects: {
+                    title: "Proyectos",
+                    description:
+                        "Proyectos de front-end y back-end de Henrique Ferreira Mendes con React, Next.js, Node.js, Python y Django.",
+                },
+                certificates: {
+                    title: "Certificados",
+                    description:
+                        "Certificados de Henrique Ferreira Mendes: Desarrollo Web Full Stack (Kenzie Academy), Google AI Essentials y Cisco Network Defense.",
+                },
+            },
+        },
+        notFound: {
+            title: "Página no encontrada",
+            text: "La dirección que intentaste abrir no existe o cambió de lugar.",
+            back: "Volver al inicio",
         },
         nav: {
             about: "Sobre mí",

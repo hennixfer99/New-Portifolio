@@ -4,6 +4,7 @@ import StyledComponentsRegistry from "../../lib/registry";
 import { LanguageProvider } from "../../i18n/LanguageContext";
 import translations, { SUPPORTED_LANGUAGES } from "../../i18n/translations";
 import AppShell from "../../Components/AppShell/AppShell";
+import { SITE_NAME, SITE_URL } from "../../lib/site";
 
 // Gera /pt, /en e /es estaticamente; qualquer outro idioma vira 404
 export function generateStaticParams() {
@@ -17,10 +18,15 @@ export async function generateMetadata({ params }) {
     const t = translations[lang];
 
     return {
-        title: { default: t.meta.title, template: `%s | Henrique Ferreira Mendes` },
+        metadataBase: new URL(SITE_URL),
+        title: { default: t.meta.title, template: `%s | ${SITE_NAME}` },
         description: t.meta.description,
+        applicationName: SITE_NAME,
+        authors: [{ name: SITE_NAME, url: SITE_URL }],
+        creator: SITE_NAME,
         icons: { icon: "/favicon.svg", apple: "/logo192.png" },
         manifest: "/manifest.json",
+        robots: { index: true, follow: true },
     };
 }
 
