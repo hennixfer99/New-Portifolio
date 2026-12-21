@@ -6,6 +6,7 @@ import styled from "styled-components";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { LANGUAGE_NAMES, SUPPORTED_LANGUAGES } from "../../i18n/translations";
 import { parsePath, pathFor } from "../../i18n/routes";
+import { markLanguageSwitch } from "../../i18n/languageTransition";
 
 const Group = styled.div`
     display: inline-flex;
@@ -55,6 +56,7 @@ function LanguageSwitcher() {
     function remember(code) {
         // Lembra a escolha para quem voltar pelo endereço raiz "/"
         document.cookie = `NEXT_LOCALE=${code}; path=/; max-age=31536000; samesite=lax`;
+        if (code !== lang) markLanguageSwitch();
     }
 
     return (
