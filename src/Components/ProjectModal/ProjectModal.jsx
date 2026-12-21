@@ -74,13 +74,15 @@ function ProjectModal({ project, onClose }) {
                 </ul>
 
                 <div className="actions">
-                    <a
-                        href={project.repo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        {t.projects.repo}
-                    </a>
+                    {project.repo && (
+                        <a
+                            href={project.repo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {t.projects.repo}
+                        </a>
+                    )}
                     {project.deploy && (
                         <a
                             href={project.deploy}

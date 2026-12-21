@@ -6,10 +6,26 @@ import recikle from "../imgs/recikle.png";
 import komercio from "../imgs/komercio.png";
 import routerBrasil from "../imgs/routerBrasil.png";
 import neverline from "../imgs/neverline.png";
+// TODO: trocar pela captura real do Finanberty (mesmo nome de arquivo)
+import finanberty from "../imgs/finanberty.png";
 
-// category: "front" ou "back" (define em qual grupo o projeto aparece)
-// deploy: deixe null quando não houver versão online
+// category: "fullstack", "front" ou "back" (define em qual grupo o projeto aparece)
+// repo / deploy: deixe null quando não houver repositório público ou versão online
 const projects = [
+    {
+        id: "finanberty",
+        category: "fullstack",
+        image: finanberty,
+        repo: null,
+        deploy: "https://finanberty.com.br",
+        tech: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "Tailwind CSS"],
+        title: { pt: "Finanberty", en: "Finanberty", es: "Finanberty" },
+        description: {
+            pt: "Meu Trabalho de Conclusão de Curso, que virou produto em produção com mais de 15 usuários controlando suas finanças. Plataforma de controle financeiro pessoal que reúne entradas, contas com virada automática do mês, cartões com faturas e parcelas, leitor de fatura em PDF, investimentos (B3, exterior, cripto e renda fixa com IOF e IR calculados), caixinhas com metas, estudo de mercado e simuladores de financiamento e consórcio. Permite uso compartilhado em família com permissões de ver ou editar e está disponível em português, inglês e espanhol. Idealizei e desenvolvi o projeto de ponta a ponta, do front-end em Next.js ao back-end em NestJS com PostgreSQL.",
+            en: "My final degree project, which became a live product with more than 15 users managing their finances. A personal finance platform that brings together income, bills with automatic month rollover, credit cards with statements and installments, a PDF statement reader, investments (Brazilian stocks, international assets, crypto and fixed income with taxes calculated), savings goals, market research and loan and consortium simulators. It supports shared family use with view or edit permissions and is available in Portuguese, English and Spanish. I designed and built it end to end, from the Next.js front end to the NestJS and PostgreSQL back end.",
+            es: "Mi Trabajo de Fin de Grado, que se convirtió en un producto en producción con más de 15 usuarios controlando sus finanzas. Plataforma de control financiero personal que reúne ingresos, cuentas con cambio automático de mes, tarjetas con resúmenes y cuotas, lector de resúmenes en PDF, inversiones (bolsa de Brasil, exterior, cripto y renta fija con impuestos calculados), metas de ahorro, estudio de mercado y simuladores de financiamiento y consorcio. Permite el uso compartido en familia con permisos de ver o editar y está disponible en portugués, inglés y español. Ideé y desarrollé el proyecto de punta a punta, desde el front-end en Next.js hasta el back-end en NestJS con PostgreSQL.",
+        },
+    },
     {
         id: "kenzie-hub",
         category: "front",

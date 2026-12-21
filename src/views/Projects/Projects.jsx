@@ -7,7 +7,7 @@ import ProjectModal from "../../Components/ProjectModal/ProjectModal";
 import projects from "../../data/projects";
 import { useLanguage } from "../../i18n/LanguageContext";
 
-const groups = ["front", "back"];
+const groups = ["fullstack", "front", "back"];
 
 function Projects() {
     const { t, lang } = useLanguage();

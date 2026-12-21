@@ -26,7 +26,7 @@ const translations = {
                 projects: {
                     title: "Projetos",
                     description:
-                        "Projetos de front-end e back-end de Henrique Ferreira Mendes com React, Next.js, Node.js, Python e Django.",
+                        "Projetos de Henrique Ferreira Mendes, como o Finanberty (controle financeiro com Next.js, NestJS e PostgreSQL), e outros com React, Node.js, Python e Django.",
                 },
                 certificates: {
                     title: "Certificados",
@@ -68,6 +68,7 @@ const translations = {
             skills: "Competências",
         },
         projects: {
+            fullstack: "Projetos Full Stack",
             front: "Projetos de Front-end",
             back: "Projetos de Back-end",
             tech: "Tecnologias utilizadas",
@@ -100,7 +101,7 @@ const translations = {
                 projects: {
                     title: "Projects",
                     description:
-                        "Front-end and back-end projects by Henrique Ferreira Mendes built with React, Next.js, Node.js, Python and Django.",
+                        "Projects by Henrique Ferreira Mendes, including Finanberty (personal finance app with Next.js, NestJS and PostgreSQL) and others with React, Node.js, Python and Django.",
                 },
                 certificates: {
                     title: "Certificates",
@@ -142,6 +143,7 @@ const translations = {
             skills: "Skills",
         },
         projects: {
+            fullstack: "Full-stack projects",
             front: "Front-end projects",
             back: "Back-end projects",
             tech: "Technologies used",
@@ -174,7 +176,7 @@ const translations = {
                 projects: {
                     title: "Proyectos",
                     description:
-                        "Proyectos de front-end y back-end de Henrique Ferreira Mendes con React, Next.js, Node.js, Python y Django.",
+                        "Proyectos de Henrique Ferreira Mendes, como Finanberty (control financiero con Next.js, NestJS y PostgreSQL), y otros con React, Node.js, Python y Django.",
                 },
                 certificates: {
                     title: "Certificados",
@@ -216,6 +218,7 @@ const translations = {
             skills: "Habilidades",
         },
         projects: {
+            fullstack: "Proyectos Full Stack",
             front: "Proyectos de Front-end",
             back: "Proyectos de Back-end",
             tech: "Tecnologías utilizadas",
