@@ -33,6 +33,11 @@ const translations = {
                     description:
                         "Certificados de Henrique Ferreira Mendes: Desenvolvimento Web Full Stack (Kenzie Academy), Google AI Essentials e Cisco Network Defense.",
                 },
+                privacy: {
+                    title: "Política de Privacidade",
+                    description:
+                        "Como o portfólio de Henrique Ferreira Mendes trata seus dados: formulário de contato, cookies funcionais e seus direitos pela LGPD.",
+                },
             },
         },
         notFound: {
@@ -83,6 +88,50 @@ const translations = {
             next: "Próximo certificado",
             goTo: (n) => `Ir para o certificado ${n}`,
         },
+        privacy: {
+            title: "Política de Privacidade",
+            updated: "Última atualização: 22 de dezembro de 2026",
+            sections: [
+                {
+                    title: "Quem é o responsável",
+                    text: [
+                        "Este site é o portfólio pessoal de Henrique Ferreira Mendes, controlador dos dados aqui descritos. Para qualquer assunto sobre privacidade, escreva para Henriferreira99@gmail.com.",
+                    ],
+                },
+                {
+                    title: "Quais dados são coletados",
+                    text: [
+                        "Só coletamos dados quando você usa o formulário de contato: o seu e-mail, o assunto e a mensagem que você escrever. Não pedimos nome, telefone nem qualquer outro dado.",
+                        "O site não usa ferramentas de análise, pixels de publicidade nem cookies de rastreamento.",
+                    ],
+                },
+                {
+                    title: "Para que os dados são usados",
+                    text: [
+                        "Os dados do formulário servem apenas para ler e responder ao seu contato. A base legal é o seu consentimento (art. 7º, I, da LGPD), dado ao marcar a caixa de concordância antes de enviar.",
+                    ],
+                },
+                {
+                    title: "Onde os dados ficam e por quanto tempo",
+                    text: [
+                        "A mensagem é enviada por e-mail para a caixa de Henrique (Gmail, serviço do Google) e não é gravada em banco de dados no site. Ela fica guardada no e-mail enquanto for útil para a conversa e é apagada quando você pedir.",
+                        "Para evitar abuso, o servidor guarda o endereço IP de quem envia o formulário por até 10 minutos, apenas na memória, para limitar o número de envios. A hospedagem pode manter registros técnicos de acesso por questões de segurança.",
+                    ],
+                },
+                {
+                    title: "Cookies e armazenamento no navegador",
+                    text: [
+                        "Usamos apenas armazenamento funcional, que não precisa de consentimento: o cookie NEXT_LOCALE guarda o idioma escolhido por até 1 ano, e o localStorage guarda a preferência de tema claro ou escuro. Nenhum dos dois identifica você ou é compartilhado.",
+                    ],
+                },
+                {
+                    title: "Seus direitos",
+                    text: [
+                        "Pela LGPD (art. 18), você pode pedir a confirmação de que tratamos seus dados, acesso, correção, exclusão e a revogação do consentimento a qualquer momento. Basta escrever para Henriferreira99@gmail.com.",
+                    ],
+                },
+            ],
+        },
     },
 
     en: {
@@ -107,6 +156,11 @@ const translations = {
                     title: "Certificates",
                     description:
                         "Certificates earned by Henrique Ferreira Mendes: Full Stack Web Development (Kenzie Academy), Google AI Essentials and Cisco Network Defense.",
+                },
+                privacy: {
+                    title: "Privacy Policy",
+                    description:
+                        "How Henrique Ferreira Mendes's portfolio handles your data: contact form, functional cookies and your rights under Brazil's LGPD.",
                 },
             },
         },
@@ -158,6 +212,50 @@ const translations = {
             next: "Next certificate",
             goTo: (n) => `Go to certificate ${n}`,
         },
+        privacy: {
+            title: "Privacy Policy",
+            updated: "Last updated: December 22, 2026",
+            sections: [
+                {
+                    title: "Who is responsible",
+                    text: [
+                        "This website is the personal portfolio of Henrique Ferreira Mendes, the controller of the data described here. For any privacy matter, write to Henriferreira99@gmail.com.",
+                    ],
+                },
+                {
+                    title: "What data is collected",
+                    text: [
+                        "Data is only collected when you use the contact form: your email address, the subject and the message you write. We do not ask for your name, phone number or any other data.",
+                        "The site does not use analytics tools, advertising pixels or tracking cookies.",
+                    ],
+                },
+                {
+                    title: "How the data is used",
+                    text: [
+                        "Contact form data is used only to read and reply to your message. The legal basis is your consent (article 7, I, of Brazil's LGPD), given by ticking the consent box before sending.",
+                    ],
+                },
+                {
+                    title: "Where the data is kept and for how long",
+                    text: [
+                        "Your message is sent by email to Henrique's inbox (Gmail, a Google service) and is not stored in a database on this site. It stays in the inbox while it is useful for the conversation and is deleted whenever you ask.",
+                        "To prevent abuse, the server keeps the IP address of whoever submits the form for up to 10 minutes, in memory only, to limit the number of submissions. The hosting provider may keep technical access logs for security reasons.",
+                    ],
+                },
+                {
+                    title: "Cookies and browser storage",
+                    text: [
+                        "We only use functional storage, which does not require consent: the NEXT_LOCALE cookie remembers your chosen language for up to 1 year, and localStorage remembers your light or dark theme preference. Neither identifies you or is shared.",
+                    ],
+                },
+                {
+                    title: "Your rights",
+                    text: [
+                        "Under the LGPD (article 18), you can ask for confirmation that we process your data, access, correction, deletion and withdrawal of consent at any time. Just write to Henriferreira99@gmail.com.",
+                    ],
+                },
+            ],
+        },
     },
 
     es: {
@@ -182,6 +280,11 @@ const translations = {
                     title: "Certificados",
                     description:
                         "Certificados de Henrique Ferreira Mendes: Desarrollo Web Full Stack (Kenzie Academy), Google AI Essentials y Cisco Network Defense.",
+                },
+                privacy: {
+                    title: "Política de Privacidad",
+                    description:
+                        "Cómo el portafolio de Henrique Ferreira Mendes trata tus datos: formulario de contacto, cookies funcionales y tus derechos según la LGPD.",
                 },
             },
         },
@@ -232,6 +335,50 @@ const translations = {
             prev: "Certificado anterior",
             next: "Siguiente certificado",
             goTo: (n) => `Ir al certificado ${n}`,
+        },
+        privacy: {
+            title: "Política de Privacidad",
+            updated: "Última actualización: 22 de diciembre de 2026",
+            sections: [
+                {
+                    title: "Quién es el responsable",
+                    text: [
+                        "Este sitio es el portafolio personal de Henrique Ferreira Mendes, responsable de los datos aquí descritos. Para cualquier asunto de privacidad, escribe a Henriferreira99@gmail.com.",
+                    ],
+                },
+                {
+                    title: "Qué datos se recopilan",
+                    text: [
+                        "Solo se recopilan datos cuando usas el formulario de contacto: tu correo electrónico, el asunto y el mensaje que escribas. No pedimos nombre, teléfono ni ningún otro dato.",
+                        "El sitio no usa herramientas de análisis, píxeles publicitarios ni cookies de seguimiento.",
+                    ],
+                },
+                {
+                    title: "Para qué se usan los datos",
+                    text: [
+                        "Los datos del formulario se usan solo para leer y responder tu mensaje. La base legal es tu consentimiento (art. 7, I, de la LGPD de Brasil), otorgado al marcar la casilla de aceptación antes de enviar.",
+                    ],
+                },
+                {
+                    title: "Dónde se guardan los datos y por cuánto tiempo",
+                    text: [
+                        "El mensaje se envía por correo a la bandeja de Henrique (Gmail, servicio de Google) y no se guarda en una base de datos del sitio. Permanece en el correo mientras sea útil para la conversación y se elimina cuando lo pidas.",
+                        "Para evitar abusos, el servidor guarda la dirección IP de quien envía el formulario por hasta 10 minutos, solo en memoria, para limitar la cantidad de envíos. El proveedor de alojamiento puede mantener registros técnicos de acceso por seguridad.",
+                    ],
+                },
+                {
+                    title: "Cookies y almacenamiento en el navegador",
+                    text: [
+                        "Solo usamos almacenamiento funcional, que no requiere consentimiento: la cookie NEXT_LOCALE guarda el idioma elegido por hasta 1 año, y el localStorage guarda la preferencia de tema claro u oscuro. Ninguno de los dos te identifica ni se comparte.",
+                    ],
+                },
+                {
+                    title: "Tus derechos",
+                    text: [
+                        "Según la LGPD (art. 18), puedes pedir la confirmación de que tratamos tus datos, acceso, corrección, eliminación y la revocación del consentimiento en cualquier momento. Solo escribe a Henriferreira99@gmail.com.",
+                    ],
+                },
+            ],
         },
     },
 };
