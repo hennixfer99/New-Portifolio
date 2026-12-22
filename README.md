@@ -48,6 +48,18 @@ hennix.com.br {
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | sim | Domínio público com `https`, sem barra no final. Entra no build (canonical, hreflang, sitemap, Open Graph); mudou o domínio, rode o build de novo. |
 | `PORT` | não (3000) | Porta da VPS onde o container escuta. |
+| `SMTP_HOST` | sim, para o contato | Servidor SMTP. Gmail: `smtp.gmail.com` |
+| `SMTP_PORT` | não (465) | Porta SMTP. 465 com SSL ou 587 com STARTTLS |
+| `SMTP_SECURE` | não | `true` para 465, `false` para 587 |
+| `SMTP_USER` | sim, para o contato | Conta que envia, ex.: `Henriferreira99@gmail.com` |
+| `SMTP_PASS` | sim, para o contato | Senha de app do Gmail (não é a senha normal) |
+| `CONTACT_TO` | não | Quem recebe as mensagens (padrão: Henriferreira99@gmail.com) |
+| `CONTACT_FROM` | não | Remetente (padrão: `SMTP_USER`) |
+
+As variáveis `SMTP_*` e `CONTACT_*` são lidas quando o servidor roda, então
+basta cadastrá-las no ambiente (no Easypanel, aba Environment) e reiniciar;
+não precisa de novo build. As mensagens chegam com o assunto
+`[Portfolio] <assunto digitado>` e o "Responder" vai direto para o visitante.
 
 Atualizar depois de um `git pull`: `docker compose up -d --build`.
 

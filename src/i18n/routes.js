@@ -2,6 +2,7 @@
 //   /pt            /en              /es
 //   /pt/projetos   /en/projects     /es/proyectos
 //   /pt/certificados /en/certificates /es/certificados
+//   /pt/contato      /en/contact     /es/contacto
 //   /pt/privacidade  /en/privacy     /es/privacidad
 // Para criar uma página nova: adicione a chave em SECTIONS e o slug nos 3 idiomas.
 
@@ -12,12 +13,12 @@ export const DEFAULT_LANGUAGE = "pt";
 // Idioma mostrado para quem não fala nenhum dos três (hreflang x-default)
 export const FALLBACK_LANGUAGE = "en";
 
-export const SECTIONS = ["about", "projects", "certificates", "privacy"];
+export const SECTIONS = ["about", "projects", "certificates", "contact", "privacy"];
 
 export const SLUGS = {
-    pt: { about: "", projects: "projetos", certificates: "certificados", privacy: "privacidade" },
-    en: { about: "", projects: "projects", certificates: "certificates", privacy: "privacy" },
-    es: { about: "", projects: "proyectos", certificates: "certificados", privacy: "privacidad" },
+    pt: { about: "", projects: "projetos", certificates: "certificados", contact: "contato", privacy: "privacidade" },
+    en: { about: "", projects: "projects", certificates: "certificates", contact: "contact", privacy: "privacy" },
+    es: { about: "", projects: "proyectos", certificates: "certificados", contact: "contacto", privacy: "privacidad" },
 };
 
 export function pathFor(lang, section) {

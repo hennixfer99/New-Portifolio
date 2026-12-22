@@ -23,6 +23,7 @@ function Header({ theme, toggleTheme }) {
         { href: pathFor(lang, "about"), label: t.nav.about },
         { href: pathFor(lang, "projects"), label: t.nav.projects },
         { href: pathFor(lang, "certificates"), label: t.nav.qualifications },
+        { href: pathFor(lang, "contact"), label: t.nav.contact },
     ].map((link) => ({ ...link, active: pathname === link.href }));
 
     const logoLink = (

@@ -17,6 +17,8 @@
     --avatar-background: #8b8f93;
     --scrollbar-thumb: #bdb4dc;
     --scrollbar-border: grey;
+    --danger: #a51d2d;
+    --success: #1b6b36;
 }
 
 :root[data-theme="dark"] {
@@ -37,6 +39,8 @@
     --avatar-background: #4e5660;
     --scrollbar-thumb: #7f8a95;
     --scrollbar-border: #3f4650;
+    --danger: #ff9b9b;
+    --success: #7ee2a0;
 }
 
 *,

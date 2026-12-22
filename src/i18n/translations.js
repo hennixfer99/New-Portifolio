@@ -33,6 +33,11 @@ const translations = {
                     description:
                         "Certificados de Henrique Ferreira Mendes: Desenvolvimento Web Full Stack (Kenzie Academy), Google AI Essentials e Cisco Network Defense.",
                 },
+                contact: {
+                    title: "Contato",
+                    description:
+                        "Fale com Henrique Ferreira Mendes, desenvolvedor Full Stack: propostas de trabalho, projetos e parcerias. Envie sua mensagem pelo formulário.",
+                },
                 privacy: {
                     title: "Política de Privacidade",
                     description:
@@ -49,6 +54,7 @@ const translations = {
             about: "Sobre",
             projects: "Projetos",
             qualifications: "Qualificações",
+            contact: "Contato",
             home: "Ir para a página Sobre",
             menu: "Menu",
             menuOpen: "Abrir menu",
@@ -87,6 +93,30 @@ const translations = {
             prev: "Certificado anterior",
             next: "Próximo certificado",
             goTo: (n) => `Ir para o certificado ${n}`,
+        },
+        contact: {
+            title: "Contato",
+            intro: "Tem uma proposta, um projeto ou uma dúvida? Mande uma mensagem que eu respondo no seu e-mail.",
+            email: "Seu e-mail",
+            subject: "Assunto",
+            message: "Mensagem",
+            required: "obrigatório",
+            consentBefore: "Concordo em enviar meu e-mail e minha mensagem para que Henrique possa me responder, conforme a ",
+            consentLink: "Política de Privacidade",
+            consentAfter: ".",
+            send: "Enviar mensagem",
+            sending: "Enviando...",
+            success: "Mensagem enviada! Vou responder no seu e-mail assim que possível.",
+            errors: {
+                required: "Preencha este campo.",
+                email: "Informe um e-mail válido, como nome@exemplo.com.",
+                tooShort: "Texto muito curto.",
+                tooLong: "Texto muito longo.",
+                consent: "Marque a caixa para concordar com o envio.",
+                form: "Confira os campos destacados.",
+                rate: "Muitas mensagens em pouco tempo. Tente de novo em alguns minutos.",
+                send: "Não foi possível enviar agora. Tente de novo mais tarde ou escreva para Henriferreira99@gmail.com.",
+            },
         },
         privacy: {
             title: "Política de Privacidade",
@@ -157,6 +187,11 @@ const translations = {
                     description:
                         "Certificates earned by Henrique Ferreira Mendes: Full Stack Web Development (Kenzie Academy), Google AI Essentials and Cisco Network Defense.",
                 },
+                contact: {
+                    title: "Contact",
+                    description:
+                        "Get in touch with Henrique Ferreira Mendes, Full Stack developer, about job offers, projects and partnerships. Send your message through the form.",
+                },
                 privacy: {
                     title: "Privacy Policy",
                     description:
@@ -173,6 +208,7 @@ const translations = {
             about: "About",
             projects: "Projects",
             qualifications: "Certificates",
+            contact: "Contact",
             home: "Go to the About page",
             menu: "Menu",
             menuOpen: "Open menu",
@@ -211,6 +247,30 @@ const translations = {
             prev: "Previous certificate",
             next: "Next certificate",
             goTo: (n) => `Go to certificate ${n}`,
+        },
+        contact: {
+            title: "Contact",
+            intro: "Have an offer, a project or a question? Send me a message and I'll reply to your email.",
+            email: "Your email",
+            subject: "Subject",
+            message: "Message",
+            required: "required",
+            consentBefore: "I agree to send my email address and message so Henrique can reply to me, as described in the ",
+            consentLink: "Privacy Policy",
+            consentAfter: ".",
+            send: "Send message",
+            sending: "Sending...",
+            success: "Message sent! I'll reply to your email as soon as possible.",
+            errors: {
+                required: "Please fill in this field.",
+                email: "Enter a valid email address, like name@example.com.",
+                tooShort: "This text is too short.",
+                tooLong: "This text is too long.",
+                consent: "Tick the box to agree to send your message.",
+                form: "Please check the highlighted fields.",
+                rate: "Too many messages in a short time. Please try again in a few minutes.",
+                send: "Your message couldn't be sent right now. Try again later or write to Henriferreira99@gmail.com.",
+            },
         },
         privacy: {
             title: "Privacy Policy",
@@ -281,6 +341,11 @@ const translations = {
                     description:
                         "Certificados de Henrique Ferreira Mendes: Desarrollo Web Full Stack (Kenzie Academy), Google AI Essentials y Cisco Network Defense.",
                 },
+                contact: {
+                    title: "Contacto",
+                    description:
+                        "Habla con Henrique Ferreira Mendes, desarrollador Full Stack: propuestas de trabajo, proyectos y alianzas. Envía tu mensaje por el formulario.",
+                },
                 privacy: {
                     title: "Política de Privacidad",
                     description:
@@ -297,6 +362,7 @@ const translations = {
             about: "Sobre mí",
             projects: "Proyectos",
             qualifications: "Certificados",
+            contact: "Contacto",
             home: "Ir a la página Sobre mí",
             menu: "Menú",
             menuOpen: "Abrir menú",
@@ -335,6 +401,30 @@ const translations = {
             prev: "Certificado anterior",
             next: "Siguiente certificado",
             goTo: (n) => `Ir al certificado ${n}`,
+        },
+        contact: {
+            title: "Contacto",
+            intro: "¿Tienes una propuesta, un proyecto o una duda? Envíame un mensaje y te respondo por correo.",
+            email: "Tu correo electrónico",
+            subject: "Asunto",
+            message: "Mensaje",
+            required: "obligatorio",
+            consentBefore: "Acepto enviar mi correo y mi mensaje para que Henrique pueda responderme, según la ",
+            consentLink: "Política de Privacidad",
+            consentAfter: ".",
+            send: "Enviar mensaje",
+            sending: "Enviando...",
+            success: "¡Mensaje enviado! Te responderé por correo lo antes posible.",
+            errors: {
+                required: "Completa este campo.",
+                email: "Ingresa un correo válido, como nombre@ejemplo.com.",
+                tooShort: "El texto es muy corto.",
+                tooLong: "El texto es muy largo.",
+                consent: "Marca la casilla para aceptar el envío.",
+                form: "Revisa los campos marcados.",
+                rate: "Demasiados mensajes en poco tiempo. Intenta de nuevo en unos minutos.",
+                send: "No se pudo enviar ahora. Intenta más tarde o escribe a Henriferreira99@gmail.com.",
+            },
         },
         privacy: {
             title: "Política de Privacidad",

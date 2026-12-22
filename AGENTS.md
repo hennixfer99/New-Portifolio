@@ -99,17 +99,22 @@ Toda mudança deve manter ou melhorar o SEO. Checklist:
 
 ## 7. LGPD e privacidade
 
-- Coletar o mínimo necessário. Hoje o site não coleta dado pessoal.
+- Coletar o mínimo necessário. O único dado pessoal coletado é o do formulário
+  de contato (e-mail, assunto, mensagem), descrito em `/pt/privacidade`.
+  Mudou o que é coletado? Atualize a política nos 3 idiomas.
 - Armazenamento atual é só funcional: cookie `NEXT_LOCALE` (idioma) e
-  `localStorage` `theme` (tema). Não precisam de consentimento, mas devem estar
-  descritos na política de privacidade quando ela existir.
+  `localStorage` `theme` (tema). Não precisam de consentimento e estão
+  descritos na política de privacidade.
 - Proibido adicionar analytics, pixels, chat de terceiros ou fontes externas
   (ex.: Google Fonts via CDN) sem banner de consentimento e atualização da
   política. Fontes devem ser locais (`next/font/local` ou `next/font/google`,
   que hospeda no próprio domínio).
-- Formulário de contato (quando existir):
+- Formulário de contato (`src/views/Contact`, `src/app/api/contact`,
+  regras em `src/lib/contact.js`):
   - finalidade explícita ("responder ao seu contato"), campos mínimos
-    (nome, e-mail, mensagem);
+    (e-mail, assunto, mensagem);
+  - o assunto chega como `[Portfolio] <assunto>` (filtro no Gmail do Henrique);
+    não remova o prefixo;
   - caixa de consentimento não marcada por padrão, com link para a política;
   - dados não são gravados em banco nem logs; seguem só por e-mail;
   - proteção contra spam sem rastrear o usuário (honeypot, limite de taxa);
@@ -131,10 +136,11 @@ Marque `[x]` ao concluir, cada item em seu próprio commit.
 
 - [ ] Auditoria de acessibilidade completa (contraste nos dois temas, teclado,
       leitor de tela, foco do modal e do menu mobile).
-- [ ] Aba de contato que envia a mensagem do visitante para
+- [x] Aba de contato que envia a mensagem do visitante para
       Henriferreira99@gmail.com (Route Handler + serviço de e-mail como Resend
       ou SMTP, chave em variável de ambiente; seguir a seção 7).
-- [ ] Política de privacidade (pt/en/es) e verificação LGPD completa.
+- [x] Política de privacidade (pt/en/es).
+- [ ] Revisão LGPD completa (inclusive por um profissional da área).
 - [ ] Fundo animado em máquinas fracas: respeitar `prefers-reduced-motion`,
       pausar com a aba oculta, reduzir partículas/FPS no mobile e em
       `navigator.hardwareConcurrency` baixo, trocar `loadFull` por `loadSlim`.

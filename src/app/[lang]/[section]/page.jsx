@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Projects from "../../../views/Projects/Projects";
 import Qualifications from "../../../views/Qualifications/Qualifications";
+import Contact from "../../../views/Contact/Contact";
 import Privacy from "../../../views/Privacy/Privacy";
 import { SUPPORTED_LANGUAGES } from "../../../i18n/translations";
 import { SLUGS, sectionFromSlug } from "../../../i18n/routes";
@@ -9,6 +10,7 @@ import { pageMetadata } from "../../../lib/seo";
 const PAGES = {
     projects: Projects,
     certificates: Qualifications,
+    contact: Contact,
     privacy: Privacy,
 };
 
